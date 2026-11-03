@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-TOR_VERSION=0.4.9.11
+TOR_VERSION=0.4.9.15
 
 exec sh "$(dirname "$0")/../scripts/publish.sh" build "blockstream/tor:${TOR_VERSION}" "" \
     --platform "${PLATFORMS:-linux/amd64,linux/arm64}" \

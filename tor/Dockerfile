@@ -1,7 +1,7 @@
 FROM alpine:3.22 AS builder
 
-ARG TOR_VERSION=0.4.9.11
-ARG TOR_SHA256=2e6c1720118c812acf0079fd47cf91b6bfaba5d766c321c4d3d2a28d6a11a8ed
+ARG TOR_VERSION=0.4.9.15
+ARG TOR_SHA256=1911f5b216a6814ed143a08bbcff1c6dc96d2ca3b505df9a21876080a92963f3
 ARG TOR_SOURCE=https://dist.torproject.org/tor-${TOR_VERSION}.tar.gz
 
 WORKDIR /src
@@ -41,7 +41,7 @@ RUN set -eux; \
 
 FROM alpine:3.22
 
-ARG TOR_VERSION=0.4.9.11
+ARG TOR_VERSION=0.4.9.15
 LABEL org.opencontainers.image.version="${TOR_VERSION}"
 
 RUN apk add --no-cache \
