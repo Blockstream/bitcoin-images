@@ -27,11 +27,21 @@ publish_repositories() {
 # Status 3 means the registry explicitly reported a missing manifest.
 # Authentication, transport and unexpected responses are always fatal.
 image_digest() {
-    if result=$(docker buildx imagetools inspect "$1" --format '{{.Manifest.Digest}}' 2>&1); then
+    manifest_file=$(mktemp) || fail "Cannot create temporary manifest file"
+    # Docker 27 can ignore this inspect format. Hash the exact raw bytes instead;
+    # keep stderr in result so registry errors retain their existing classification.
+    if result=$(docker buildx imagetools inspect "$1" --raw 2>&1 >"$manifest_file"); then
+        result=$(sha256sum "$manifest_file") || {
+            rm -f "$manifest_file"
+            fail "Cannot hash manifest for $1"
+        }
+        rm -f "$manifest_file"
+        result=sha256:${result%% *}
         printf '%s\n' "$result" | grep -Eq '^sha256:[a-f0-9]{64}$' ||
             fail "Invalid manifest digest for $1"
         printf '%s\n' "$result"
     else
+        rm -f "$manifest_file"
         case "$result" in
             *'manifest unknown'*|*'MANIFEST_UNKNOWN'*|*'no such manifest'*|*"$1: not found"*) return 3 ;;
             *) fail "Cannot inspect $1: $result" ;;
