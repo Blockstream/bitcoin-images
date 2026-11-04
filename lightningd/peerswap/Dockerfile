@@ -67,7 +67,7 @@ ARG PYLN_VERSION
 
 RUN apt-get update
 RUN apt-get install -yq wget make gcc libffi-dev python3-dev python3-gdbm
-# Paytest is archived and has no inline uv metadata; match its pyln packages to CLN.
+# Paytest is archived and has no inline uv metadata. The pyln packages and CLN do not have to use the same version.
 RUN uv pip install --system --break-system-packages \
   pyln-client==${PYLN_VERSION} pyln-proto==${PYLN_VERSION} pyln-bolt7
 
