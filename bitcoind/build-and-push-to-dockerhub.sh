@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-export VER=${VER:-31.1}
+export VER="${VER:-32.1}"
 
 extra_tags=
 [ "${LATEST:-0}" != 1 ] || extra_tags=latest
